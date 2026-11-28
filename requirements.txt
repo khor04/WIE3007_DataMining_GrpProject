@@ -9,3 +9,8 @@ ipykernel
 
 #clean cell output before commit
 nbstripout
+
+# LLM text generation and feature extraction
+google-genai
+python-dotenv
+ollama
