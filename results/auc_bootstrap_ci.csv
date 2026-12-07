@@ -1,0 +1,6 @@
+,lower_2.5%,median,upper_97.5%
+Logistic Regression,0.6313,0.705,0.7746
+Random Forest,0.6237,0.701,0.7726
+XGBoost,0.6267,0.701,0.7735
+MLP,0.6297,0.7001,0.7704
+Decision Tree,0.5916,0.6701,0.7441
