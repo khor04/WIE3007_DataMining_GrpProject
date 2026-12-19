@@ -1,0 +1,24 @@
+**Practical Recommendations for a Customer-Support Team**
+
+Given the results from the synthetic customer complaint escalation dataset, the following recommendations can be made to prioritize high-risk complaints:
+
+1. **Use XGBoost as the primary model**: Based on the ROC-AUC results, XGBoost outperforms the other models, with a slight edge over the other models in terms of precision, recall, and f1 score. Its ability to catch 35 escalated complaints while minimizing false alarms makes it a suitable choice.
+2. **Prioritize complaints with high severity levels**: The top predictive factors for XGBoost (severity_level, frustration_level, previous_escalations, sentiment, and previous_complaints) indicate that complaints with high severity levels are more likely to be escalated. Therefore, customer-support teams should focus on addressing these complaints first.
+3. **Consider the cost of missed-to-false-alarm ratios**: The total cost results suggest that a 1:1 missed-to-false-alarm ratio is a reasonable starting point. However, if the cost of missing an escalated complaint is higher than the cost of a false alarm, a higher ratio (e.g., 3:1 or 5:1) may be more suitable.
+4. **Monitor and adjust the threshold**: The threshold analysis results indicate that a threshold of 0.4 gives a high recall (91%) but flags a large number of complaints (897). A threshold of 0.5 provides a balance between precision (30%) and recall (62%). Customer-support teams should monitor the performance of the model and adjust the threshold as needed to optimize their workflow.
+5. **Consider the impact of social media complaints**: The Logistic Regression results indicate that social media complaints have higher odds of being escalated than chat complaints. Customer-support teams may want to prioritize social media complaints to address potential issues before they escalate.
+
+**Model Trade-offs**
+
+The models have different strengths and weaknesses. For example:
+
+* Decision Tree has a high recall (74.1%) but a low precision (26.3%).
+* Random Forest has a moderate recall (61.1%) and precision (27.0%).
+* XGBoost has a moderate recall (64.8%) and precision (28.9%).
+* Logistic Regression has a moderate recall (57.4%) and precision (30.1%).
+
+These trade-offs should be considered when selecting a model for implementation.
+
+**Data Limitations**
+
+The dataset is synthetic, and the associations found in the analysis are not causal. Therefore, the results should be interpreted with caution, and further research is needed to validate the findings in real-world scenarios.
