@@ -2,14 +2,14 @@
 
 **Provenance:** AI-assisted correction of the original Llama output, generated from the current saved-result tables. The original response is retained verbatim for disclosure. This correction is not a new Llama response and should be verified by the student before submission.
 
-1. **Use model scores to support human review.** Logistic Regression has the highest observed ROC-AUC (0.7046), XGBoost the highest F1 (0.4000), and Decision Tree the highest recall (0.7407). The original Llama claim that XGBoost leads ROC-AUC is incorrect. All paired AUC-difference intervals include zero. This test set does not provide clear evidence of an AUC difference between the highest-observed-AUC model and the others; this does not prove equivalence.
+1. **Use model scores to support human review.** Logistic Regression has the highest observed ROC-AUC (0.7046), XGBoost the highest F1 (0.4023), and Decision Tree the highest recall (0.7407). The original Llama claim that XGBoost leads ROC-AUC is incorrect. All paired AUC-difference intervals include zero. This test set does not provide clear evidence of an AUC difference between the highest-observed-AUC model and the others; this does not prove equivalence.
 
-2. **Compare detection with workload.** At threshold 0.5, Logistic Regression catches 31 escalations, misses 23, and raises 72 false alarms; XGBoost catches 35, misses 19, and raises 86. Logistic Regression precision is 30.1% and recall 57.4%. These results support a monitored review queue, not automatic escalation or dismissal.
+2. **Compare detection with workload.** At threshold 0.5, Logistic Regression catches 31 escalations, misses 23, and raises 72 false alarms; XGBoost catches 35, misses 19, and raises 85. Logistic Regression precision is 30.1% and recall 57.4%. These results support a monitored review queue, not automatic escalation or dismissal.
 
 3. **Use explicit cost scenarios.** The business must supply the relative costs of missed escalations and false alarms. No ratio is justified as a default by these data. The current illustrative formula is FN multiplied by the ratio plus FP:
 - At an illustrative 1:1 missed-to-false-alarm cost ratio, Logistic Regression has the lowest observed cost among these five default-threshold models (95 arbitrary units).
 - At an illustrative 3:1 missed-to-false-alarm cost ratio, Logistic Regression has the lowest observed cost among these five default-threshold models (141 arbitrary units).
-- At an illustrative 5:1 missed-to-false-alarm cost ratio, XGBoost has the lowest observed cost among these five default-threshold models (181 arbitrary units).
+- At an illustrative 5:1 missed-to-false-alarm cost ratio, XGBoost has the lowest observed cost among these five default-threshold models (180 arbitrary units).
 - At an illustrative 10:1 missed-to-false-alarm cost ratio, Decision Tree has the lowest observed cost among these five default-threshold models (252 arbitrary units).
 These scenarios do not establish a universally optimal model or threshold. Select operational settings using training validation data and assess them independently.
 
@@ -18,3 +18,5 @@ These scenarios do not establish a universally optimal model or threshold. Selec
 5. **Validate on real complaints.** All findings come from synthetic data and a small test set. Feature coefficients and importances describe predictive associations, not causal effects. Verify the earlier feature analyses before proposing severity-, history- or channel-based routing. Evaluate on real complaints in a shadow pilot and monitor recall, false alarms, review workload and extraction quality.
 
 **Correction record:** corrected the highest-AUC claim; removed the unsupported 1:1 cost recommendation; separated training threshold evidence from test metrics; computed model metrics and cost scenarios directly from the current saved predictions.
+
+**Human review:** Reviewed against the saved model comparison, AUC, workload, cost and threshold results on 23 December 2026. The figures and limitations are accurate and supported. Reviewed by: Khor Cheng Hooi.
