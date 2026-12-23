@@ -7,15 +7,15 @@ Test metrics at threshold 0.5:
                      accuracy  precision  recall      f1  roc_auc
 Logistic Regression    0.6701     0.3010  0.5741  0.3949   0.7046
 MLP                    0.6528     0.2745  0.5185  0.3590   0.7004
-Random Forest          0.6146     0.2645  0.5926  0.3657   0.6994
-XGBoost                0.6354     0.2893  0.6481  0.4000   0.6990
+Random Forest          0.6181     0.2705  0.6111  0.3750   0.6994
+XGBoost                0.6389     0.2917  0.6481  0.4023   0.6993
 Decision Tree          0.5625     0.2632  0.7407  0.3883   0.6688
 
 Workload:
                      caught (TP)  missed (FN)  false alarms (FP)  correct non-esc. (TN)  flagged  flagged %
 Decision Tree                 40           14                112                    122      152       52.8
-Random Forest                 32           22                 89                    145      121       42.0
-XGBoost                       35           19                 86                    148      121       42.0
+Random Forest                 33           21                 89                    145      122       42.4
+XGBoost                       35           19                 85                    149      120       41.7
 MLP                           28           26                 74                    160      102       35.4
 Logistic Regression           31           23                 72                    162      103       35.8
 
@@ -23,8 +23,8 @@ Illustrative FN-to-FP costs:
                      1:1  3:1  5:1  10:1
 model                                   
 Decision Tree        126  154  182   252
-Random Forest        111  155  199   309
-XGBoost              105  143  181   276
+Random Forest        110  152  194   299
+XGBoost              104  142  180   275
 MLP                  100  152  204   334
 Logistic Regression   95  141  187   302
 
@@ -32,8 +32,8 @@ Paired AUC differences against Logistic Regression:
                AUC difference  lower_2.5%  upper_97.5%  interval excludes 0
 compared with                                                              
 MLP                    0.0042     -0.0234       0.0296                False
-Random Forest          0.0051     -0.0268       0.0371                False
-XGBoost                0.0055     -0.0300       0.0411                False
+Random Forest          0.0052     -0.0269       0.0372                False
+XGBoost                0.0053     -0.0317       0.0425                False
 Decision Tree          0.0357     -0.0114       0.0816                False
 
 Training OOF threshold analysis (not test metrics): threshold 0.4 recall about 91%, flagged 897/1152;
